@@ -9,6 +9,9 @@ function GameObject(x,y,w,h,color, hp, layer){
     else
         this.y = y;
 
+        this.prevX = 0;
+        this.prevY = 0;
+
     if(w == undefined)
         this.width = 0;
     else
@@ -63,9 +66,7 @@ function GameObject(x,y,w,h,color, hp, layer){
         context.save();
             context.fillStyle = this.color;
             context.translate(this.x,this.y);
-            if(showHitboxes == true){
             context.fillRect((-this.width / 2), (-this.height / 2), this.width, this.height);
-            }
         context.restore();
     }
 

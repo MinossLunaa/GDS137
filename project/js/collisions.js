@@ -10,12 +10,17 @@ function wallBounds(player, wall){
     else if(player.collide(wall)){
         player.x = player.prevX;
         player.y = player.prevY;
+
+        console.log("Setting player to " + player.prevX + " and " + player.prevY)
     }
-    else
+}
+
+function isCollidingWithWall(wall,obj)
+{
+    if(wall.collide(player))
     {
-        player.prevX = player.x;
-        player.prevY = player.y;
-    }
+        return true
+    }else return false
 }
 
 function fireRaycast(origin, mousePosition, maxDist, obstacles)
@@ -41,7 +46,7 @@ function fireRaycast(origin, mousePosition, maxDist, obstacles)
     }
 
     if(showHitboxes == true){
-    context.strokeStyle = "magenta"
+    context.strokeStyle = "red";
     context.lineWidth = 2;
     context.beginPath();
     context.moveTo(origin.x, origin.y)
@@ -69,8 +74,6 @@ function fireRaycast(origin, mousePosition, maxDist, obstacles)
 
 function chasePlayer(enemyrad, enemy, money){
 
-    if(player.collide(enemyrad) || enemy.hp < 100){
-
         var dx = player.x - enemy.x;
         var dy = player.y - enemy.y;
 
@@ -83,14 +86,6 @@ function chasePlayer(enemyrad, enemy, money){
         enemyrad.x = enemy.x;
         enemyrad.y = enemy.y;
         }
-    }
-
-    if(player.collide(enemy)){
-        player.hp -= enemyDamage;
-        healthColor = "red";
-    }else{
-        healthColor = "white";
-    }
 
     if(enemy.hp <= 0){
         enemy.y = GRAVEYARD;
@@ -110,8 +105,7 @@ function chasePlayer(enemyrad, enemy, money){
                 ammo += 5;
             }
         }
-        
-        
+
     } else{
         money.x = enemy.x;
         money.y = enemy.y;
