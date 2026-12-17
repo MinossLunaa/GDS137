@@ -112,3 +112,7 @@ function chasePlayer(enemyrad, enemy, money){
     }
 
 }
+
+function randomNum(max){
+    Math.floor(Math.random() * max);
+}

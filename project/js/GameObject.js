@@ -38,6 +38,8 @@ function GameObject(x,y,w,h,color, hp, layer){
         this.layer = layer;
     //Enemies layer = 1
     //Walls layer = 2
+    //Keys layer = 3
+    //Keys touched layer = 4
 
     this.drawPlayer = function(){
         context.save();

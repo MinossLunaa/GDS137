@@ -4,7 +4,7 @@ var timer;
 var interval = 1000 / 60;
 
 const GRAVEYARD = 5000;
-var showHitboxes = true;
+var showHitboxes = false;
 
 //upgrades
 var hpMult = 0;
@@ -13,7 +13,7 @@ var speedMult = 1;
 var vampiric = false;
 var vammopiric = false;
 
-var score = 1000;
+var score = 0;
 var healthColor = "white";
 var playerModel = bam_pistol;
 
@@ -32,6 +32,12 @@ var canShoot = true;
 var damage = 0;
 var shootDist = 0;
 var shootCooldown = 0;
+
+var doorOpen1 = true; 
+var doorOpen2 = true; 
+var doorOpen3 = true; 
+var doorOpen4 = true; 
+var doorOpen5 = true;
 
 //images==============================================================
 var alien = document.getElementById("alien");
@@ -60,49 +66,63 @@ var player = new GameObject(canvas.width/2,canvas.height/2, 25, 25, "red", 100);
 //var enemy1rad = new GameObject(enemy1.x, enemy1.y, 375, 375, "yellow");
 //var enemy1money = new GameObject(enemy1.x, enemy1.y, 25, 25, "lime");
 
+const walls = [];
+const leftWall = [];
+const rightWall = [];
+const topWall = [];
+const bottomWall = [];
+const corner1Wall = [];
+const corner2Wall = [];
+const corner3Wall = [];
+const corner4Wall = [];
+
 const targets = [];
 const enemies = [];
+const keys = [];
+const doors = [];
+const ammoPickup = [];
+const healthPickup = [];
 const allEnemyRadius = [];
 const allEnemyMoney = [];
 
 timer = setInterval(animate, interval);
 
 var states = [];
-var currentState = "setup";
+var currentState = "mainMenu";
 
 var map = [
 
    //1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //1
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //2
-    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], //3
-    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], //4
-    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], //5
-    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], //6
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1], //7
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //8
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //9
-    [1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //10
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //11
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //12
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //13
-    [1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //14
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //15
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //16
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //17
-    [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], //18
-    [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //19
-    [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //20
-    [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //21
-    [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1], //22
-    [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1], //23
-    [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1], //24
-    [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], //25
-    [1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], //26
-    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], //27
-    [1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], //28
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //29
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]  //30
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //1
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //2
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //3
+    [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //4
+    [0, 0, 0, 1, 1, 1, 1, 3, 0, 0, 0, 5, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //5
+    [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0], //6
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 3, 0, 0, 5, 0, 0, 0, 0, 4, 0, 1, 1, 1, 1, 1, 1, 0, 0], //7
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0], //8
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //9
+    [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //10
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //11
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //12
+    [0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 3, 0, 0, 0, 2, 1, 1, 1, 1, 0, 0], //13
+    [0, 0, 0, 1, 1, 1, 1, 0, 0, 2, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0], //14
+    [0, 0, 0, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 2, 0, 0, 0, 0, 5, 0, 0, 6, 0, 0, 1, 1, 1, 1, 0, 0], //15
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0], //16
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 2, 0, 0, 0, 3, 1, 1, 1, 1, 0, 0], //17
+    [0, 0, 0, 1, 1, 0, 5, 4, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //18
+    [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //19
+    [0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //20
+    [0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //21
+    [0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //22
+    [0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0], //23
+    [0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0], //24
+    [0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0], //25
+    [0, 0, 0, 1, 0, 4, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //26
+    [0, 0, 0, 1, 2, 0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //27
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //28
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], //29
+    [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]  //30
 
 ]
 
@@ -111,20 +131,50 @@ var mapObjects = [];
 states["setup"] = function () {
 
     mapObjects.length = 0
-     targets.length = 0
-     allEnemyMoney.length = 0
-     allEnemyRadius.length = 0
+    targets.length = 0
+    allEnemyMoney.length = 0
+    allEnemyRadius.length = 0
 
     for (var x = 0; x < 30; x++) {
         for (var y = 0; y < 30; y++) {
-            if (map[y][x] == 1) {
+            //if (map[y][x] == 1 || map[y][x] >= 6 && map[y][x] < 20) {
+            if(map[y][x] == 1){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
-    
                 mapObjects.push(newGo);
                 targets.push(newGo);
+                walls.push(newGo);
             }
-            if(map[y][x] == 2)
+
+            if(map[y][x] == 2){
+                let newAmmo = new GameObject(x*400 - 100,y*400 + 50,64,64,"yellow");
+                newAmmo.layer = 0;
+                mapObjects.push(newAmmo);
+                ammoPickup.push(newAmmo);
+            }
+
+            if(map[y][x] == 3){
+                let newHealth = new GameObject(x*400 + 100,y*400 - 50,64,64,"red");
+                newHealth.layer = 0;
+                mapObjects.push(newHealth);
+                healthPickup.push(newHealth);
+            }
+
+            if(map[y][x] == 4){
+                var newKey = new GameObject(x*400,y*400,40,40,"pink");
+                newKey.layer = 3;
+                mapObjects.push(newKey);
+                keys.push(newKey);
+            }
+
+            if(map[y][x] == 5){
+                var newDoor = new GameObject(x*400,y*400,40,400,"blue");
+                newDoor.layer = 2;
+                mapObjects.push(newDoor);
+                doors.push(newDoor);
+            }
+
+            if(map[y][x] == 6)
             {
                 let newEnemyMoney = new GameObject(x*400,y*400, 25,25, "lime")
                 newEnemyMoney.layer = 0
@@ -143,7 +193,6 @@ states["setup"] = function () {
                 enemies.push(newEnemy)
 
             }
-
         
         }
 
@@ -160,21 +209,118 @@ states["setup"] = function () {
 }
 
 states["mainMenu"] = function () {
+    dead_sound.pause();
+    mm_song.play();
+
+    context.drawImage(main_menu, 0, 0, 1000, 750);
+    let playButton = new GameObject(500,550,300,150,"blue");
+    if(playButton.ContainsPoint(mouseX, mouseY)){
+        playButton.color = "red";
+        if(click == true){
+            click = false;
+            currentState = "setup";
+        }
+    }
+    //playButton.drawRect();
+}
+
+states["dead"] = function () {
+    game_song.pause();
+    dead_sound.play();
+    dead_sound.loop = false;
+
+    context.drawImage(death_screen, 0, 0, 1000, 750);
+    let continueButton = new GameObject(500,550,300,100,"blue");
+    if(continueButton.ContainsPoint(mouseX, mouseY)){
+        continueButton.color = "red";
+        if(click == true){
+            click = false;
+            currentState = "shop";
+        }
+    }
+
+    let quitButton = new GameObject(500,675,300,100,"yellow");
+    if(quitButton.ContainsPoint(mouseX, mouseY)){
+        quitButton.color = "red";
+        if(click == true){
+            click = false;
+            currentState = "mainMenu";
+        }
+    }
+
+    //continueButton.drawRect();
+    //quitButton.drawRect();
+}
+
+states["endGame"] = function () {
 
 }
 
 states["game"] = function () {
 
-    var vx = 5.5 * speedMult;
-    var vy = 5.5 * speedMult;
+    context.drawImage(blank, 14 * 400, 14 * 400, 400, 400);
+
+    var vx = 7.5 * speedMult;
+    var vy = 7.5 * speedMult;
 
     shop_song.pause();
     game_song.play();
     context.clearRect(0, 0, canvas.width, canvas.height);
 
     if(player.hp <= 0){
-        currentState = "setup";
+        currentState = "dead";
     }
+
+    let winCondition = 0;
+    for(let i = 0; i < enemies.length; i++){
+        if(enemies[i].hp == 0){
+            winCondition++;
+        }
+
+        if (winCondition == enemies.length){
+            currentState = "mainMenu";
+        }
+    }
+    
+    //keys n doors========================================
+    for(let i = 0; i < keys.length; i++){
+        if(keys[i].ContainsPoint(player.x,player.y)){
+            keys[i].y = GRAVEYARD;
+            keys[i].layer = 4;
+        }
+    }
+
+    if(keys[1].layer == 4 && doorOpen1 == true){
+        doors[0].y += 300; 
+        doorOpen1 = false;
+    }
+    if(keys[0].layer == 4 && doorOpen2 == true){
+        doors[2].y += 300;
+        doorOpen2 = false;
+    }
+    if(keys[3].layer == 4 && doorOpen3 == true){
+        doors[1].y += 300;
+        doorOpen3 = false;
+    }
+    if(keys[2].layer == 4 && doorOpen4 == true){
+        doors[3].y += 300;
+        doorOpen4 = false;
+    }
+    if(keys[4].layer == 4 && doorOpen5 == true){
+        doors[4].y += 300;
+        doorOpen5 = false;
+    }
+
+    doors[0].color = "green";
+    context.drawImage(key_green, (keys[1].x), (keys[1].y), 40, 40)
+    doors[2].color = "blue";
+    context.drawImage(key_blue, (keys[0].x), (keys[0].y), 40, 40)
+    doors[1].color = "pink";
+    context.drawImage(key_pink, (keys[3].x), (keys[3].y), 40, 40)
+    doors[3].color = "orange";
+    context.drawImage(key_orange, (keys[2].x), (keys[2].y), 40, 40)
+    doors[4].color = "yellow";
+    context.drawImage(key_yellow, (keys[4].x), (keys[4].y), 40, 40)
 
     //guns ===============================================
     if (pistol == true) {
@@ -255,7 +401,7 @@ states["game"] = function () {
             }
         }
     }
-console.log(player.x + "" + player.y)
+
     //shooting
     if (click) {
         if (canShoot == true && ammo > 0) {
@@ -303,8 +449,24 @@ console.log(player.x + "" + player.y)
         if(player.collide(enemies[i])){
             player.hp -= enemyDamage;
             healthColor = "red";
+            gothurt_sound.play();
         }else{
             healthColor = "white";
+        }
+    }
+
+    //pickups collision
+    for(let i = 0; i < ammoPickup.length; i++){
+        if(player.collide(ammoPickup[i])){
+            ammoPickup[i].y = GRAVEYARD;
+            ammo += 10;
+        }
+    }
+
+    for(let i = 0; i < healthPickup.length; i++){
+        if(player.collide(healthPickup[i])){
+            healthPickup[i].y = GRAVEYARD;
+            player.hp += 50;
         }
     }
 
@@ -319,11 +481,27 @@ console.log(player.x + "" + player.y)
     }
     player.drawPlayer();
 
+     for(let i = 0; i < ammoPickup.length; i++){
+        context.drawImage(bullet, ammoPickup[i].x - 32, ammoPickup[i].y - 32, 64, 64)
+    }
+    for(let i = 0; i < healthPickup.length; i++){
+        context.drawImage(heart, healthPickup[i].x - 32, healthPickup[i].y - 32, 64, 64)
+    }
+
+    for(let i = 0; i < enemies.length; i++){
+        if(player.collide(enemies[i])){
+            context.drawImage(jelly_screen, 0, 0, 1000, 750);
+        }
+    }
+
     for(let i = 0; i < enemies.length; i++){
         context.drawImage(money_image, allEnemyMoney[i].x - 15, allEnemyMoney[i].y - 15, 25, 25)
         context.drawImage(alien, enemies[i].x - 60, enemies[i].y - 60, 125, 125)
     }
 
+    for(let i = 0; i < walls.length; i++){
+        context.drawImage(blank, walls[i].x - 200, walls[i].y - 200, 400, 400)
+    }
 
     //enemy hp
     if(showHitboxes == true){
@@ -342,11 +520,15 @@ console.log(player.x + "" + player.y)
     context.drawImage(ammo_image, (canvas.width / 2 - 435), canvas.height - 90, 90, 90);
     context.fillText(ammo, (canvas.width / 2 - 405), canvas.height - 30);
     context.drawImage(money_image, (canvas.width / 2 - 350), canvas.height - 65, 60, 60);
-    context.fillText(score, (canvas.width / 2 - 340), canvas.height - 30);
+    context.fillText(score, (canvas.width / 2 - 330), canvas.height - 30);
 
 }
 
 states["shop"] = function () {
+
+    player.hp = 100;
+    mm_song.pause();
+    dead_sound.pause();
     game_song.pause();
     shop_song.play();
     shop_song.volume = 0.25;
@@ -417,7 +599,7 @@ states["shop"] = function () {
     context.drawImage(shop_exit, (exitIcon.x - 100), (exitIcon.y - 50) - 40, 205, 159);
 
     context.font = "40px Arial";
-    context.fillText(score, exitIcon.x - 35, exitIcon.y - 175);
+    context.fillText(score, exitIcon.x, exitIcon.y - 175);
 
     if (exitIcon.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_exit_hover, (exitIcon.x - 100), (exitIcon.y - 50) - 40, 205, 159);
@@ -625,14 +807,6 @@ states["shop"] = function () {
             }
         }
     }
-}
-
-states["dead"] = function () {
-
-}
-
-states["endGame"] = function () {
-
 }
 
 
