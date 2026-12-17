@@ -163,7 +163,7 @@ states["setup"] = function () {
             }
 
             if(map[y][x] == 4){
-                var newKey = new GameObject(x*400,y*400,40,40,"pink");
+                var newKey = new GameObject(x*400,y*400,50,50,"pink");
                 newKey.layer = 3;
                 mapObjects.push(newKey);
                 keys.push(newKey);
@@ -424,7 +424,7 @@ states["game"] = function () {
 
     shop_song.pause();
     game_song.play();
-    game_song.volume = 0.1;
+    game_song.volume = 0.5;
     context.clearRect(0, 0, canvas.width, canvas.height);
 
     if(player.hp <= 0){
@@ -607,6 +607,7 @@ states["game"] = function () {
         if(player.collide(enemies[i])){
             player.hp -= enemyDamage;
             healthColor = "red";
+            gothurt_sound.volume = 0.1;
             gothurt_sound.play();
         }else{
             healthColor = "white";
