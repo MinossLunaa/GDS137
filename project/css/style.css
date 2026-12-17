@@ -50,9 +50,12 @@ canvas{
 #main_menu{display:none}
 #jelly_screen{display:none}
 #death_screen{display:none}
+#win_screen{display:none}
 
 #key_blue{display:none}
 #key_green{display:none}
 #key_orange{display:none}
 #key_pink{display:none}
 #key_yellow{display:none}
+
+#red_floor{display:none}

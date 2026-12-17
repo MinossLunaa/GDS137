@@ -96,7 +96,11 @@ function chasePlayer(enemyrad, enemy, money){
         dy = 0;
         if(player.collide(money)){
             money.y = GRAVEYARD;
+            
             score += 20;
+            if(enemy.width == 800 && enemy.height == 800){
+                score += 480;
+            }
 
             if(vampiric == true){
                 player.hp += 40;
@@ -113,6 +117,6 @@ function chasePlayer(enemyrad, enemy, money){
 
 }
 
-function randomNum(max){
-    Math.floor(Math.random() * max);
+function randomNum(min, max){
+   return Math.random() * (max - min) + min;
 }
