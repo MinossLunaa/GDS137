@@ -642,8 +642,7 @@ states["game"] = function () {
             mapObjects[i].drawRect();
         }
     }
-    //draw floor first
-    //drawStuff(floors, white_floor);
+    drawTiles(floors, white_floor);
     player.drawPlayer();
 
      for(let i = 0; i < ammoPickup.length; i++){
@@ -678,22 +677,22 @@ states["game"] = function () {
     context.drawImage(key_yellow, (keys[4].x), (keys[4].y), 40, 40)
 
     //walls
-    drawStuff(leftWall, wall_left);
-    drawStuff(rightWall, wall_right);
-    drawStuff(topWall, wall_top);
-    drawStuff(bottomWall, wall_bottom);
-    drawStuff(corner1Wall, wall_corner1);
-    drawStuff(corner2Wall, wall_corner2);
-    drawStuff(corner3Wall, wall_corner3);
-    drawStuff(corner4Wall, wall_corner4);
-    drawStuff(corner5Wall, wall_corner5);
-    drawStuff(corner6Wall, wall_corner6);
-    drawStuff(corner7Wall, wall_corner7);
-    drawStuff(corner8Wall, wall_corner8);
-    drawStuff(leftDamaged, wall_left_damaged);
-    drawStuff(rightDamaged, wall_right_damaged);
-    drawStuff(leftPoster, wall_left_poster);
-    drawStuff(rightPoster, wall_right_poster);
+    drawTiles(leftWall, wall_left);
+    drawTiles(rightWall, wall_right);
+    drawTiles(topWall, wall_top);
+    drawTiles(bottomWall, wall_bottom);
+    drawTiles(corner1Wall, wall_corner1);
+    drawTiles(corner2Wall, wall_corner2);
+    drawTiles(corner3Wall, wall_corner3);
+    drawTiles(corner4Wall, wall_corner4);
+    drawTiles(corner5Wall, wall_corner5);
+    drawTiles(corner6Wall, wall_corner6);
+    drawTiles(corner7Wall, wall_corner7);
+    drawTiles(corner8Wall, wall_corner8);
+    drawTiles(leftDamaged, wall_left_damaged);
+    drawTiles(rightDamaged, wall_right_damaged);
+    drawTiles(leftPoster, wall_left_poster);
+    drawTiles(rightPoster, wall_right_poster);
 
      for(let i = 0; i < enemies.length; i++){
         if(player.collide(enemies[i])){
@@ -1053,7 +1052,7 @@ function changeStates(stateName) {
     currentState = stateName;
 }
 
-function drawStuff(obj, img){
+function drawTiles(obj, img){
     for(let i = 0; i < obj.length; i++){
         context.drawImage(img, obj[i].x - 200, obj[i].y - 200, 400, 400)
     }
