@@ -105,7 +105,7 @@ function chasePlayer(enemyrad, enemy, money) {
                 player.hp += 40;
             }
             if (vammopiric == true) {
-                ammo += 5;
+                ammo += 3;
             }
         }
 

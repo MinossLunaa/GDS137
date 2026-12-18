@@ -489,7 +489,7 @@ states["win"] = function () {
         mainMenuButton.color = "red";
         if(click == true){
             click = false;
-            currentState = "mainMenu";
+            currentState = "menu";
         }
     }
     //mainMenuButton.drawRect();
@@ -579,7 +579,7 @@ states["game"] = function () {
         shootDist = 500;
         shootCooldown = 2500;
         playerModel = bam_sniper;
-        ammoUsage = 1;
+        ammoUsage = 4;
     }
     // ====================================================
 
