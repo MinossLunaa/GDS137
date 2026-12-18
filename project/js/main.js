@@ -53,7 +53,19 @@ var hp_image = document.getElementById("heart");
 var ammo_image = document.getElementById("bullet");
 var money_image = document.getElementById("money");
 
-//sounds================================================================
+//shop================================================================
+var exitIcon = new GameObject(890, 600, 175, 175, "red");
+var icon1 = new GameObject(125, 100, 200, 200, "blue");
+var icon2 = new GameObject(410, 100, 200, 200, "blue");
+var icon3 = new GameObject(790, 100, 400, 200, "blue");
+var icon4 = new GameObject(125, 350, 200, 200, "blue");
+var icon5 = new GameObject(365, 350, 200, 200, "blue");
+var icon6 = new GameObject(620, 350, 200, 200, "blue");
+var icon7 = new GameObject(125, 575, 200, 200, "blue");
+var icon8 = new GameObject(365, 575, 200, 200, "blue");
+var icon9 = new GameObject(600, 575, 200, 200, "blue");
+
+const icons = [exitIcon, icon1, icon2, icon3, icon4, icon5, icon6, icon7, icon8, icon9];
 
 
 canvas = document.getElementById("canvas");
@@ -759,28 +771,11 @@ states["shop"] = function () {
 
     context.drawImage(shop_img, (canvas.width / 2) - 500, (canvas.height / 2) - 375, 1000, 750);
 
-    //name   x  y    w  h    color    hp    layer
-    var exitIcon = new GameObject(890, 600, 175, 175, "red");
-
-    var icon1 = new GameObject(125, 100, 200, 200, "blue");
-    var icon2 = new GameObject(410, 100, 200, 200, "blue");
-    var icon3 = new GameObject(790, 100, 400, 200, "blue");
-
-    var icon4 = new GameObject(125, 350, 200, 200, "blue");
-    var icon5 = new GameObject(365, 350, 200, 200, "blue");
-    var icon6 = new GameObject(620, 350, 200, 200, "blue");
-
-    var icon7 = new GameObject(125, 575, 200, 200, "blue");
-    var icon8 = new GameObject(365, 575, 200, 200, "blue");
-    var icon9 = new GameObject(600, 575, 200, 200, "blue");
-
-    var icons = [exitIcon, icon1, icon2, icon3, icon4, icon5, icon6, icon7, icon8, icon9];
-
-    //  if(showHitboxes == true){
-    //     for(var i = 0; i < 10; i++){
-    //         icons[i].drawRect();
-    //     }
-    //  }
+     if(showHitboxes == true){
+        for(var i = 0; i < 10; i++){
+            icons[i].drawRect();
+        }
+     }
 
     context.drawImage(shop_pistol, (icon1.x / 2) - 35, (icon1.y / 2) - 55, 269, 223);
     context.drawImage(shop_shotgun, (icon2.x - 120), (icon2.y / 2) - 40, 269, 223);
@@ -855,6 +850,8 @@ states["shop"] = function () {
         context.fillText("damage, low range, slow fire", mouseX + 20, mouseY + 55);
         context.fillText("rate", mouseX + 20, mouseY + 75);
 
+        console.log(icon2.y)
+
         if (click) {
             if (score >= 60) {
                 pistol = false;
@@ -868,6 +865,8 @@ states["shop"] = function () {
                 click = false;
                 buy_sound.currentTime = 0;
                 buy_sound.play();
+
+                console.log(icon2.y)
             }
             else {
                 cant_buy_sound.currentTime = 0;
@@ -949,6 +948,7 @@ states["shop"] = function () {
 
         if (click) {
             if (score >= 40) {
+                icon5.y = GRAVEYARD;
                 
                 console.log(player.hp + " + 100");
                 player.hp = 200;
@@ -978,6 +978,7 @@ states["shop"] = function () {
 
         if (click) {
             if (score >= 40) {
+                icon6.y = GRAVEYARD;
                 damageMult = 1.5;
 
                 console.log("damage + 50%");
@@ -1004,6 +1005,7 @@ states["shop"] = function () {
 
         if (click) {
             if (score >= 60) {
+                icon7.y = GRAVEYARD;
                 speedMult = 1.13;
 
                 console.log("hermes boots");
@@ -1031,6 +1033,7 @@ states["shop"] = function () {
 
         if (click) {
             if (score >= 60) {
+                icon8.y = GRAVEYARD;
                 vampiric = true;
 
                 console.log("vampiric");
@@ -1058,6 +1061,7 @@ states["shop"] = function () {
 
         if (click) {
             if (score >= 20) {
+                icon9.y = GRAVEYARD;
                 vammopiric = true;
 
                 console.log("vammopiric");
