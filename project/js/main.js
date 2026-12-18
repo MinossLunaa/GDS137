@@ -99,7 +99,7 @@ const allEnemyMoney = [];
 timer = setInterval(animate, interval);
 
 var states = [];
-var currentState = "mainMenu";
+var currentState = "menu";
 
 var map = [
 
@@ -208,7 +208,7 @@ states["setup"] = function () {
                 mapObjects.push(newBossRadius)
                 allEnemyRadius.push(newBossRadius)
 
-                let newBoss = new GameObject(x*400,y*400,800,800, "green", 1000)
+                let newBoss = new GameObject(x*400,y*400,800,800, "green", 500)
                 newBoss.layer = 1;
                 mapObjects.push(newBoss)
                 targets.push(newBoss)
@@ -329,14 +329,14 @@ states["setup"] = function () {
                 targets.push(newGo);
                 rightDamaged.push(newGo);
             }
-            if(map[y][x] == 53){
+             if(map[y][x] == 52){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
                 targets.push(newGo);
                 leftPoster.push(newGo);
             }
-            if(map[y][x] == 52){
+            if(map[y][x] == 53){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
@@ -356,14 +356,15 @@ states["setup"] = function () {
     currentState = "shop";
 }
 
-states["mainMenu"] = function () {
+states["menu"] = function () {
     win_sound.pause();
     dead_sound.pause();
     mm_song.play();
 
     context.drawImage(main_menu, 0, 0, 1000, 750);
-    let playButton = new GameObject(500,550,300,150,"blue");
+    var playButton = new GameObject(500,550,300,150,"blue");
     if(playButton.ContainsPoint(mouseX, mouseY)){
+        context.drawImage(main_menu_gray, 0, 0, 1000, 750);
         playButton.color = "red";
         if(click == true){
             click = false;
@@ -381,6 +382,7 @@ states["dead"] = function () {
     context.drawImage(death_screen, 0, 0, 1000, 750);
     let continueButton = new GameObject(500,550,300,100,"blue");
     if(continueButton.ContainsPoint(mouseX, mouseY)){
+        context.drawImage(death_screen_continue,0,0,1000,750);
         continueButton.color = "red";
         if(click == true){
             click = false;
@@ -390,6 +392,7 @@ states["dead"] = function () {
 
     let quitButton = new GameObject(500,675,300,100,"yellow");
     if(quitButton.ContainsPoint(mouseX, mouseY)){
+        context.drawImage(death_screen_mm,0,0,1000,750);
         quitButton.color = "red";
         if(click == true){
             click = false;
@@ -406,8 +409,9 @@ states["win"] = function () {
     win_sound.play();
 
     context.drawImage(win_screen, 0, 0, 1000, 750);
-    let mainMenuButton = new GameObject(530,530,300,200,"blue");
+    let mainMenuButton = new GameObject(500,530,330,200,"blue");
     if(mainMenuButton.ContainsPoint(mouseX, mouseY)){
+        context.drawImage(win_screen_gray,0,0,1000,750)
         mainMenuButton.color = "red";
         if(click == true){
             click = false;
@@ -579,12 +583,12 @@ states["game"] = function () {
                 sniper_sound.play();
             }
             if (smg == true) {
-                smg_sound.currentTime = 0;
-                smg_sound.play();
-                if (click == false) {
-                    smg_sound.pause();
-                }
-
+                // smg_sound.currentTime = 0;
+                // smg_sound.play();
+                // if (click == false) {
+                //     smg_sound.pause();
+                // }
+                //i hate this damn smg
             }
         }
     }
@@ -595,7 +599,7 @@ states["game"] = function () {
             chasePlayer(allEnemyRadius[i], enemies[i], allEnemyMoney[i])
         }
         else if(enemies[i].width == 800 && enemies[i].height == 800){
-            if(enemies[i].hp < 1000){
+            if(enemies[i].hp < 500){
                 chasePlayer(allEnemyRadius[i], enemies[i], allEnemyMoney[i])
             }
         }
@@ -639,9 +643,7 @@ states["game"] = function () {
         }
     }
     //draw floor first
-    for(let i = 0; i < floors.length; i++){
-        context.drawImage(white_floor, floors[i].x - 200, floors[i].y - 200, 400, 400)
-    }
+    //drawStuff(floors, white_floor);
     player.drawPlayer();
 
      for(let i = 0; i < ammoPickup.length; i++){
@@ -676,54 +678,22 @@ states["game"] = function () {
     context.drawImage(key_yellow, (keys[4].x), (keys[4].y), 40, 40)
 
     //walls
-    for(let i = 0; i < leftWall.length; i++){
-        context.drawImage(wall_left, leftWall[i].x - 200, leftWall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < rightWall.length; i++){
-        context.drawImage(wall_right, rightWall[i].x - 200, rightWall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < topWall.length; i++){
-        context.drawImage(wall_top, topWall[i].x - 200, topWall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < bottomWall.length; i++){
-        context.drawImage(wall_bottom, bottomWall[i].x - 200, bottomWall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner1Wall.length; i++){
-        context.drawImage(wall_corner1, corner1Wall[i].x - 200, corner1Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner2Wall.length; i++){
-        context.drawImage(wall_corner2, corner2Wall[i].x - 200, corner2Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner3Wall.length; i++){
-        context.drawImage(wall_corner3, corner3Wall[i].x - 200, corner3Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner4Wall.length; i++){
-        context.drawImage(wall_corner4, corner4Wall[i].x - 200, corner4Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner5Wall.length; i++){
-        context.drawImage(wall_corner5, corner5Wall[i].x - 200, corner5Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner6Wall.length; i++){
-        context.drawImage(wall_corner6, corner6Wall[i].x - 200, corner6Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner7Wall.length; i++){
-        context.drawImage(wall_corner7, corner7Wall[i].x - 200, corner7Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < corner8Wall.length; i++){
-        context.drawImage(wall_corner8, corner8Wall[i].x - 200, corner8Wall[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < leftDamaged.length; i++){
-        context.drawImage(wall_left_damaged, leftDamaged[i].x - 200, leftDamaged[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < rightDamaged.length; i++){
-        context.drawImage(wall_right_damaged, rightDamaged[i].x - 200, rightDamaged[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < leftPoster.length; i++){
-        context.drawImage(wall_right_poster, leftPoster[i].x - 200, leftPoster[i].y - 200, 400, 400)
-    }
-    for(let i = 0; i < rightPoster.length; i++){
-        context.drawImage(wall_left_poster, rightPoster[i].x - 200, rightPoster[i].y - 200, 400, 400)
-    }
+    drawStuff(leftWall, wall_left);
+    drawStuff(rightWall, wall_right);
+    drawStuff(topWall, wall_top);
+    drawStuff(bottomWall, wall_bottom);
+    drawStuff(corner1Wall, wall_corner1);
+    drawStuff(corner2Wall, wall_corner2);
+    drawStuff(corner3Wall, wall_corner3);
+    drawStuff(corner4Wall, wall_corner4);
+    drawStuff(corner5Wall, wall_corner5);
+    drawStuff(corner6Wall, wall_corner6);
+    drawStuff(corner7Wall, wall_corner7);
+    drawStuff(corner8Wall, wall_corner8);
+    drawStuff(leftDamaged, wall_left_damaged);
+    drawStuff(rightDamaged, wall_right_damaged);
+    drawStuff(leftPoster, wall_left_poster);
+    drawStuff(rightPoster, wall_right_poster);
 
      for(let i = 0; i < enemies.length; i++){
         if(player.collide(enemies[i])){
@@ -764,30 +734,6 @@ states["shop"] = function () {
     shop_song.play();
     shop_song.volume = 0.25;
     context.clearRect(0, 0, canvas.width, canvas.height);
-
-    //images ===========================================================
-    // var shop_img = document.getElementById("shop_img");
-    // var shop_pistol = document.getElementById("shop_pistol");
-    // var shop_pistol_hover = document.getElementById("shop_pistol_hover");
-    // var shop_shotgun = document.getElementById("shop_shotgun");
-    // var shop_shotgun_hover = document.getElementById("shop_shotgun_hover");
-    // var shop_sniper = document.getElementById("shop_sniper");
-    // var shop_sniper_hover = document.getElementById("shop_sniper_hover");
-    // var shop_smg = document.getElementById("shop_smg");
-    // var shop_smg_hover = document.getElementById("shop_smg_hover");
-    // var shop_max_hp = document.getElementById("shop_max_hp");
-    // var shop_max_hp_hover = document.getElementById("shop_max_hp_hover");
-    // var shop_damage = document.getElementById("shop_damage");
-    // var shop_damage_hover = document.getElementById("shop_damage_hover");
-    // var shop_hermes_boots = document.getElementById("shop_hermes_boots");
-    // var shop_hermes_boots_hover = document.getElementById("shop_hermes_boots_hover");
-    // var shop_vampiric = document.getElementById("shop_vampiric");
-    // var shop_vampiric_hover = document.getElementById("shop_vampiric_hover");
-    // var shop_vammopiric = document.getElementById("shop_vammopiric");
-    // var shop_vammopiric_hover = document.getElementById("shop_vammopiric_hover");
-    // var shop_exit = document.getElementById("shop_exit");
-    // var shop_exit_hover = document.getElementById("shop_exit_hover");
-    //==================================================================
 
     context.drawImage(shop_img, (canvas.width / 2) - 500, (canvas.height / 2) - 375, 1000, 750);
 
@@ -846,6 +792,13 @@ states["shop"] = function () {
     if (icon1.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_pistol_hover, (icon1.x / 2) - 35, (icon1.y / 2) - 55, 269, 223);
 
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("A simple pistol: moderate", mouseX + 20, mouseY + 35);
+        context.fillText("damage, moderate range,", mouseX + 20, mouseY + 55);
+        context.fillText("moderate fire rate", mouseX + 20, mouseY +75);
+
         if (click) {
             pistol = true;
             shotgun = false;
@@ -863,6 +816,13 @@ states["shop"] = function () {
 
     if (icon2.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_shotgun_hover, (icon2.x - 120), (icon2.y / 2) - 40, 269, 223);
+
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("A sawn-off shotgun: high", mouseX + 20, mouseY + 35);
+        context.fillText("damage, low range, slow fire", mouseX + 20, mouseY + 55);
+        context.fillText("rate", mouseX + 20, mouseY + 75);
 
         if (click) {
             if (score >= 60) {
@@ -888,6 +848,13 @@ states["shop"] = function () {
     if (icon3.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_sniper_hover, (icon3.x - 200), (icon3.y / 2) - 40, 423, 207);
 
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("A high-powered sniper: high", mouseX + 20, mouseY + 35);
+        context.fillText("damage, long range, ", mouseX + 20, mouseY + 55);
+        context.fillText("abysmal fire rate", mouseX + 20, mouseY + 75);
+
         if (click) {
             if (score >= 80) {
                 pistol = false;
@@ -911,6 +878,13 @@ states["shop"] = function () {
 
     if (icon4.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_smg_hover, (icon4.x - 125), (icon4.y - 50) - 40, 297, 211);
+
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("A silent SMG: low damage,", mouseX + 20, mouseY + 35);
+        context.fillText("moderate range, fast fire rate", mouseX + 20, mouseY + 55);
+        context.fillText("(note: the silence is a bug)", mouseX + 20, mouseY + 75);
 
         if (click) {
             if (score >= 50) {
@@ -936,6 +910,12 @@ states["shop"] = function () {
     if (icon5.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_max_hp_hover, (icon5.x - 100), (icon5.y - 50) - 40, 243, 219);
 
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("Increase your max HP by", mouseX + 20, mouseY + 35);
+        context.fillText("100 on your next run", mouseX + 20, mouseY + 55);
+
         if (click) {
             if (score >= 40) {
                 
@@ -959,6 +939,12 @@ states["shop"] = function () {
     if (icon6.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_damage_hover, (icon6.x - 85), (icon6.y - 50) - 40, 215, 205);
 
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("Increases weapon damage", mouseX + 20, mouseY + 35);
+        context.fillText("by 50%", mouseX + 20, mouseY + 55);
+
         if (click) {
             if (score >= 40) {
                 damageMult = 1.5;
@@ -979,6 +965,11 @@ states["shop"] = function () {
 
     if (icon7.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_hermes_boots_hover, (icon7.x - 115), (icon7.y - 60) - 40, 265, 253);
+
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("Increased movement speed", mouseX + 20, mouseY + 35);
 
         if (click) {
             if (score >= 60) {
@@ -1001,6 +992,12 @@ states["shop"] = function () {
     if (icon8.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_vampiric_hover, (icon8.x - 100), (icon8.y - 50) - 40, 243, 219);
 
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("When picking up enemy drops,", mouseX + 20, mouseY + 35);
+        context.fillText("you will recover some health", mouseX + 20, mouseY + 55);
+
         if (click) {
             if (score >= 60) {
                 vampiric = true;
@@ -1021,6 +1018,12 @@ states["shop"] = function () {
 
     if (icon9.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_vammopiric_hover, (icon9.x - 75), (icon9.y - 50) - 40, 229, 205);
+
+        context.drawImage(text_box, mouseX, mouseY, 327, 96);
+        context.font = "20px Arial";
+        context.fillStyle = "black";
+        context.fillText("When picking up enemy drops,", mouseX + 20, mouseY + 35);
+        context.fillText("you will recieve some ammo", mouseX + 20, mouseY + 55);
 
         if (click) {
             if (score >= 20) {
@@ -1048,4 +1051,10 @@ function animate() {
 
 function changeStates(stateName) {
     currentState = stateName;
+}
+
+function drawStuff(obj, img){
+    for(let i = 0; i < obj.length; i++){
+        context.drawImage(img, obj[i].x - 200, obj[i].y - 200, 400, 400)
+    }
 }

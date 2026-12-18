@@ -26,6 +26,8 @@ canvas{
 #bam_sniper{display:none}
 
 #shop_img{display:none}
+#text_box{display:none}
+
 #shop_pistol{display:none}
 #shop_pistol_hover{display:none}
 #shop_shotgun{display:none}
@@ -48,9 +50,16 @@ canvas{
 #shop_exit_hover{display:none}
 
 #main_menu{display:none}
-#jelly_screen{display:none}
+#main_menu_gray{display:none}
+
 #death_screen{display:none}
+#death_screen_continue{display:none}
+#death_screen_mm{display:none}
+
 #win_screen{display:none}
+#win_screen_gray{display:none}
+
+#jelly_screen{display:none}
 
 #key_blue{display:none}
 #key_green{display:none}

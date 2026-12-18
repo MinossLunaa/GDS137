@@ -45,15 +45,6 @@ function fireRaycast(origin, mousePosition, maxDist, obstacles)
         y: origin.y + directionY * maxDist
     }
 
-    if(showHitboxes == true){
-    context.strokeStyle = "red";
-    context.lineWidth = 2;
-    context.beginPath();
-    context.moveTo(origin.x, origin.y)
-    context.lineTo(endPoint.x, endPoint.y)
-    context.stroke()
-    }
-
   const step = .01; // resolution
   for (let t = 0; t <= maxDist; t += step) {
 
@@ -62,11 +53,24 @@ function fireRaycast(origin, mousePosition, maxDist, obstacles)
       y: origin.y + directionY * t
     };
 
+    // if (click) {
+    //     if (canShoot == true && ammo > 0) {
+    //         console.log("drew!")
+    //         context.strokeStyle = "red";
+    //         context.lineWidth = 2;
+    //         context.beginPath();
+    //         context.moveTo(origin.x, origin.y)
+    //         context.lineTo(endPoint.x, endPoint.y)
+    //         context.stroke()
+    //         console.log("no more drew!")
+    //     }
+    // }
+
     if(obstacles.some(obs => obs.ContainsPoint(point.x, point.y))) {
       //returns
         var enemy = obstacles.find(obs => obs.ContainsPoint(point.x, point.y))
 
-      return { hit: true, enemy, distance: t };
+      return { hit: true, enemy, distance: t};
     }
   }
   return { hit: false };
