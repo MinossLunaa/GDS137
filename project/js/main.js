@@ -1,11 +1,14 @@
-var canvas;
-var context;
-var timer;
+var canvas; var context; var timer;
 var interval = 1000 / 60;
-
 const GRAVEYARD = 50000;
 var showHitboxes = false;
 
+var enemySpeed = 7.25;
+var enemyDamage = 1;
+
+
+var pistolSound = new Audio("sfx/pistol_sfx.mp3");
+var smgSound = new Audio("sfx/smg_sfx.mp3")
 //upgrades
 var hpMult = 0;
 var damageMult = 1;
@@ -20,9 +23,6 @@ var playerModel = bam_pistol;
 var ammo = 10;
 var ammoUsage = 1;
 
-var enemySpeed = 7.25;
-var enemyDamage = 1;
-
 var pistol = true;
 var shotgun = false;
 var sniper = false;
@@ -32,6 +32,10 @@ var canShoot = true;
 var damage = 0;
 var shootDist = 0;
 var shootCooldown = 0;
+var isShooting = false;
+
+var lastKnownFireEndPoint;
+var lastKnownPlayerOrigin;
 
 var doorOpen1 = true; 
 var doorOpen2 = true; 
@@ -154,9 +158,65 @@ var mapObjects = [];
 states["setup"] = function () {
 
     mapObjects.length = 0
+
     targets.length = 0
-    allEnemyMoney.length = 0
+    enemies.length = 0
+    keys.length = 0
+    doors.length = 0
+    ammoPickup.length = 0
+    healthPickup.length = 0
     allEnemyRadius.length = 0
+    allEnemyMoney.length = 0
+
+    floors.length = 0
+    walls.length = 0
+    leftWall.length = 0
+    rightWall.length = 0
+    topWall.length = 0
+    bottomWall.length = 0
+    corner1Wall.length = 0
+    corner2Wall.length = 0
+    corner3Wall.length = 0
+    corner4Wall.length = 0
+    corner5Wall.length = 0
+    corner6Wall.length = 0
+    corner7Wall.length = 0
+    corner8Wall.length = 0
+    leftDamaged.length = 0
+    rightDamaged.length = 0
+    leftPoster.length = 0
+    rightPoster.length = 0
+
+    player.hp = 100;
+    hpMult = 0;
+    damageMult = 1;
+    speedMult = 1;
+    vampiric = false;
+    vammopiric = false;
+    healthColor = "white";
+    playerModel = bam_pistol;   
+    ammo = 10;
+    ammoUsage = 1;  
+    pistol = true;
+    shotgun = false;
+    sniper = false;
+    smg = false;    
+    canShoot = true;
+    damage = 0;
+    shootDist = 0;
+    shootCooldown = 0;  
+    doorOpen1 = true; 
+    doorOpen2 = true; 
+    doorOpen3 = true; 
+    doorOpen4 = true; 
+    doorOpen5 = true;
+    isShooting = false;
+
+    icon5.y = 350;
+    icon6.y = 350;
+    icon7.y = 575;
+    icon8.y = 575;
+    icon9.y = 575;
 
     for (var x = 0; x < 30; x++) {
         for (var y = 0; y < 30; y++) {
@@ -239,7 +299,7 @@ states["setup"] = function () {
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 walls.push(newGo);
             }
             //walls
@@ -247,56 +307,56 @@ states["setup"] = function () {
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 leftWall.push(newGo);
             }
             if(map[y][x] == 8){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 rightWall.push(newGo);
             }
             if(map[y][x] == 9){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 topWall.push(newGo);
             }
             if(map[y][x] == 10){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 bottomWall.push(newGo);
             }
             if(map[y][x] == 20){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 corner1Wall.push(newGo);
             }
             if(map[y][x] == 21){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 corner2Wall.push(newGo);
             }
             if(map[y][x] == 22){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 corner3Wall.push(newGo);
             }
             if(map[y][x] == 23){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 corner4Wall.push(newGo);
             }
             if(map[y][x] == 30){
@@ -331,28 +391,28 @@ states["setup"] = function () {
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 leftDamaged.push(newGo);
             }
             if(map[y][x] == 51){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 rightDamaged.push(newGo);
             }
              if(map[y][x] == 52){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 leftPoster.push(newGo);
             }
             if(map[y][x] == 53){
                 let newGo = new GameObject(x * 400, y * 400, 400, 400);
                 newGo.layer = 2; 
                 mapObjects.push(newGo);
-                targets.push(newGo);
+                //targets.push(newGo);
                 rightPoster.push(newGo);
             }
         }
@@ -408,7 +468,7 @@ states["dead"] = function () {
         quitButton.color = "red";
         if(click == true){
             click = false;
-            currentState = "mainMenu";
+            currentState = "menu";
         }
     }
 
@@ -568,7 +628,7 @@ states["game"] = function () {
     }
 
     //shooting
-    if (click) {
+    if (click && canShoot) {
         if (canShoot == true && ammo > 0) {
             var result = fireRaycast({ x: player.x, y: player.y }, { xMouse: mouseX, yMouse: mouseY }, shootDist, targets);
             if (result.hit) {
@@ -580,11 +640,9 @@ states["game"] = function () {
             }
             ammo -= ammoUsage;
             canShoot = false;
-            setTimeout(function () { canShoot = true }, shootCooldown);
 
             if (pistol == true) {
-                pistol_sound.currentTime = 0;
-                pistol_sound.play();
+                playAudio(pistolSound)
             }
             if (shotgun == true) {
                 shotgun_sound.currentTime = 0;
@@ -595,13 +653,13 @@ states["game"] = function () {
                 sniper_sound.play();
             }
             if (smg == true) {
-                // smg_sound.currentTime = 0;
-                // smg_sound.play();
-                // if (click == false) {
-                //     smg_sound.pause();
-                // }
-                //i hate this damn smg
+                playAudio(pistolSound)
             }
+            lastKnownFireEndPoint = result.endPoint;
+            lastKnownPlayerOrigin = result.origin;
+            isShooting = true;
+            setTimeout(function () { canShoot = true }, shootCooldown);
+            setTimeout(function () { isShooting = false }, 10);
         }
     }
 
@@ -619,7 +677,6 @@ states["game"] = function () {
             chasePlayer(allEnemyRadius[i], enemies[i], allEnemyMoney[i])
         }
        
-
         if(player.collide(enemies[i])){
             player.hp -= enemyDamage;
             healthColor = "red";
@@ -710,6 +767,18 @@ states["game"] = function () {
     context.drawImage(key_orange, (keys[2].x), (keys[2].y), 40, 40)
     doors[4].color = "yellow";
     context.drawImage(key_yellow, (keys[4].x), (keys[4].y), 40, 40)
+
+    //bullet tracer
+    if (isShooting) {
+        context.strokeStyle = "red";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(lastKnownPlayerOrigin.x, lastKnownPlayerOrigin.y)
+        context.lineTo(lastKnownFireEndPoint.x, lastKnownFireEndPoint.y)
+        context.stroke()
+    }
+    //draw player a second time to overlap the bullet tracer
+    player.drawPlayer();
 
     //walls
     drawTiles(leftWall, wall_left);
@@ -912,9 +981,9 @@ states["shop"] = function () {
         context.drawImage(text_box, mouseX, mouseY, 327, 96);
         context.font = "20px Arial";
         context.fillStyle = "black";
-        context.fillText("A silent SMG: low damage,", mouseX + 20, mouseY + 35);
+        context.fillText("An SMG: low damage,", mouseX + 20, mouseY + 35);
         context.fillText("moderate range, fast fire rate", mouseX + 20, mouseY + 55);
-        context.fillText("(note: the silence is a bug)", mouseX + 20, mouseY + 75);
+        //  context.fillText("(note: the silence is a bug)", mouseX + 20, mouseY + 75);
 
         if (click) {
             if (score >= 50) {
@@ -1077,6 +1146,12 @@ states["shop"] = function () {
             }
         }
     }
+}
+
+function playAudio(audioToPlay)
+{
+    var cloned =  audioToPlay.cloneNode();
+    cloned.play()
 }
 
 
