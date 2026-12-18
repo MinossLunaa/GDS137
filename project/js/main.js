@@ -109,8 +109,8 @@ var map = [
     [1, 1, 1, 1, 1, 1,20, 9, 9, 9,21, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //3
     [1, 1, 1, 1, 1, 1,45, 0, 0, 0,32, 9, 9,21, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //4
     [1, 1, 1, 1, 1, 1,52, 3, 6, 0, 0, 5, 0,51, 1, 1, 1, 1,20, 9, 9, 9,21, 1, 1, 1, 1, 1, 1, 1], //5
-    [1, 1, 1, 1, 1, 1,45, 0, 0, 0,30,31, 0,32, 9, 9, 9, 9,33, 0, 6, 0, 8, 1, 1, 1, 1, 1, 1, 1], //6
-    [1, 1, 1, 1, 1, 1,22,31, 0,30,23,45, 3, 0, 0, 5, 0, 0, 0, 6, 4, 6,53, 1, 1, 1, 1, 1, 1, 1], //7
+    [1, 1, 1, 1, 1, 1,45, 6, 0, 0,30,31, 0,32, 9, 9, 9, 9,33, 0, 6, 0, 8, 1, 1, 1, 1, 1, 1, 1], //6
+    [1, 1, 1, 1, 1, 1,22,31, 6,30,23,45, 3, 0, 0, 5, 0, 0, 0, 6, 4, 6,53, 1, 1, 1, 1, 1, 1, 1], //7
     [1, 1, 1, 1, 1, 1, 1,45, 0, 8, 1,22,10,31, 6,30,10,10,31, 0, 6, 0,51, 1, 1, 1, 1, 1, 1, 1], //8
     [1, 1, 1, 1, 1, 1,20,33, 0,32,21, 1, 1,50, 0, 8, 1, 1,22,10,10,10,23, 1, 1, 1, 1, 1, 1, 1], //9
     [1, 1, 1, 1, 1, 1,45, 6, 0, 6, 8, 1, 1,45, 0, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], //10
@@ -375,7 +375,7 @@ states["menu"] = function () {
 }
 
 states["dead"] = function () {
-    game_song.pause();
+    paper_cuts.pause();
     dead_sound.play();
     dead_sound.loop = false;
 
@@ -405,7 +405,7 @@ states["dead"] = function () {
 }
 
 states["win"] = function () {
-    game_song.pause();
+    paper_cuts.pause();
     win_sound.play();
 
     context.drawImage(win_screen, 0, 0, 1000, 750);
@@ -427,8 +427,8 @@ states["game"] = function () {
     var vy = 6.5 * speedMult;
 
     shop_song.pause();
-    game_song.play();
-    game_song.volume = 0.5;
+    paper_cuts.play();
+    paper_cuts.volume = 0.1;
     context.clearRect(0, 0, canvas.width, canvas.height);
 
     if(player.hp <= 0){
@@ -655,9 +655,32 @@ states["game"] = function () {
     for(let i = 0; i < enemies.length; i++){
         context.drawImage(money_image, allEnemyMoney[i].x - 15, allEnemyMoney[i].y - 15, 25, 25)
         if(enemies[i].width == 800 && enemies[i].height == 800){
-            context.drawImage(alien, enemies[i].x - 400, enemies[i].y - 400, 800, 800)
+            if(enemies[i].hp >= 376 && enemies[i].hp <= 500){
+                context.drawImage(alien, enemies[i].x - 400, enemies[i].y - 400, 800, 800)
+            }
+            else if(enemies[i].hp >= 251 && enemies[i].hp <= 375){
+                context.drawImage(alien, enemies[i].x - 400, enemies[i].y - 400, 800, 800)
+            }
+            else if(enemies[i].hp >= 126 && enemies[i].hp <= 250){
+                context.drawImage(alien, enemies[i].x - 400, enemies[i].y - 400, 800, 800)
+            }
+            else{ 
+                context.drawImage(alien, enemies[i].x - 400, enemies[i].y - 400, 800, 800)
+            }
+            
         } else{
-            context.drawImage(alien, enemies[i].x - 60, enemies[i].y - 60, 125, 125)
+            if(enemies[i].hp >= 76 && enemies[i].hp <= 100){
+                context.drawImage(alien, enemies[i].x - 60, enemies[i].y - 60, 125, 125)
+            }
+            else if(enemies[i].hp >= 51 && enemies[i].hp <= 75){
+                context.drawImage(alien_2, enemies[i].x - 60, enemies[i].y - 60, 125, 125)
+            }
+            else if(enemies[i].hp >= 26 && enemies[i].hp <= 50){
+                context.drawImage(alien_3, enemies[i].x - 60, enemies[i].y - 60, 125, 125)
+            }
+            else{ 
+                context.drawImage(alien_4, enemies[i].x - 60, enemies[i].y - 60, 125, 125)
+            }
         }
     }
 
@@ -717,7 +740,7 @@ states["game"] = function () {
     context.drawImage(ammo_image, (canvas.width / 2 - 435), canvas.height - 90, 90, 90);
     context.fillText(ammo, (canvas.width / 2 - 405), canvas.height - 30);
     context.drawImage(money_image, (canvas.width / 2 - 350), canvas.height - 65, 60, 60);
-    context.fillText(score, (canvas.width / 2 - 330), canvas.height - 30);
+    context.fillText(score, (canvas.width / 2 - 335), canvas.height - 30);
     context.font = "25px Arial";
     context.fillStyle = "black"
     context.fillText("Enemies Killed: " + winCondition + " / " + enemies.length, (canvas.width / 2 - 480), canvas.height - 100)
@@ -774,8 +797,17 @@ states["shop"] = function () {
     context.drawImage(money, (exitIcon.x - 100), (exitIcon.y - 225) - 40, 205, 159);
     context.drawImage(shop_exit, (exitIcon.x - 100), (exitIcon.y - 50) - 40, 205, 159);
 
+    //shop money orientation
     context.font = "40px Arial";
-    context.fillText(score, exitIcon.x, exitIcon.y - 175);
+    if(score >= 0 && score <= 9){
+        context.fillText(score, exitIcon.x, exitIcon.y - 175);
+    }else if(score >= 10 && score <= 99){
+        context.fillText(score, exitIcon.x - 15, exitIcon.y - 175);
+    } else if(score >= 100 && score <= 999){
+        context.fillText(score, exitIcon.x - 30, exitIcon.y - 175);
+    } else{
+        context.fillText(score, exitIcon.x - 45, exitIcon.y - 175);
+    }
 
     if (exitIcon.ContainsPoint(mouseX, mouseY)) {
         context.drawImage(shop_exit_hover, (exitIcon.x - 100), (exitIcon.y - 50) - 40, 205, 159);
