@@ -579,7 +579,7 @@ states["game"] = function () {
         shootDist = 500;
         shootCooldown = 2500;
         playerModel = bam_sniper;
-        ammoUsage = 4;
+        ammoUsage = 2;
     }
     // ====================================================
 
