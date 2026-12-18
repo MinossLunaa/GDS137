@@ -16,7 +16,7 @@ var speedMult = 1;
 var vampiric = false;
 var vammopiric = false;
 
-var score = 1000;
+var score = 0;
 var healthColor = "white";
 var playerModel = bam_pistol;
 
@@ -432,6 +432,8 @@ states["menu"] = function () {
     win_sound.pause();
     dead_sound.pause();
     mm_song.play();
+
+    score = 0;
 
     context.drawImage(main_menu, 0, 0, 1000, 750);
     var playButton = new GameObject(500,550,300,150,"blue");
